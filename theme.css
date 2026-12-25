@@ -1,0 +1,76 @@
+/* Colours and fonts taken from the church website. */
+:root{
+  --gtv-primary:#12203a; --gtv-accent:#c8922a; --gtv-gold-lt:#f0c766; --gtv-bg:#eef2f6; --gtv-card:#fff;
+  --gtv-text:#22304a; --gtv-muted:#5b6880; --gtv-line:#d9e0ea; --gtv-live:#c8102e;
+  --gtv-font:Figtree,system-ui,sans-serif; --gtv-head:Fraunces,Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root{--gtv-bg:#0d1526;--gtv-card:#16233d;--gtv-text:#e4eaf4;--gtv-muted:#9fb0cc;--gtv-line:#26365a}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--gtv-bg);color:var(--gtv-text);font-family:var(--gtv-font);line-height:1.5}
+header{background:var(--gtv-primary);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:1.25rem;margin:0} header a{color:#fff}
+main{max-width:960px;margin:0 auto;padding:16px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0}
+button,.btn{font:inherit;border:1px solid var(--gtv-line);background:var(--gtv-card);color:var(--gtv-text);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block;white-space:nowrap}
+button.primary,.btn.primary,nav.tabs button[aria-selected=true]{background:var(--gtv-primary);border-color:var(--gtv-primary);color:#fff}
+button.danger{color:var(--gtv-live)}
+.card{background:var(--gtv-card);border:1px solid var(--gtv-line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2,.card h3{margin:6px 0}
+.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.player iframe,.player button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player button{background:#000 center/cover no-repeat;border-radius:0;color:#fff;font-size:3rem;text-shadow:0 0 12px #000}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--gtv-line)}
+.badge.live{background:var(--gtv-live);color:#fff}
+.badge.scheduled{background:var(--gtv-accent);color:#1e1726}
+.muted{color:var(--gtv-muted);font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+input,select,textarea{font:inherit;width:100%;padding:9px;border:1px solid var(--gtv-line);border-radius:10px;background:var(--gtv-card);color:var(--gtv-text)}
+label{display:block;margin-bottom:10px;font-size:.9rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px}
+.notice{background:#fff4d6;color:#4a3700;padding:10px 16px;text-align:center}
+.tv{background:#111;color:#fff;border-radius:10px;overflow:hidden}
+.tv .player{border-radius:0}
+.tv-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--gtv-primary)}
+.tv-logo{width:36px;height:36px;object-fit:contain;border-radius:6px}
+.tv-full{margin-left:auto;padding:4px 10px;font-size:.85rem}
+.tv-caption{background:var(--gtv-accent);color:#1e1726;font-weight:700;padding:6px 12px}
+.tv-ticker{overflow:hidden;white-space:nowrap;background:#000;padding:6px 0}
+.tv-ticker span{display:inline-block;padding-left:100%;animation:gtv-scroll linear infinite}
+@keyframes gtv-scroll{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.tv-ticker{white-space:normal}.tv-ticker span{animation:none;padding:0 12px}}
+.tv:fullscreen,.tv.tv-max{border-radius:0;display:flex;flex-direction:column;justify-content:center}
+.tv.tv-max{position:fixed;inset:0;z-index:40;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.tv:fullscreen .player,.tv.tv-max .player{width:min(100%,calc((100vh - 150px)*16/9));margin:0 auto}
+.tv-bar>*{flex:none}
+h1,h2,h3,.brand{font-family:var(--gtv-head);line-height:1.2}
+button.primary,.btn.primary,nav.tabs button[aria-selected=true]{background:var(--gtv-accent);border-color:var(--gtv-accent);color:#12203a;font-weight:600}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700}
+.brand img{width:44px;height:44px;border-radius:12px;background:#fff}
+.brand small{display:block;font:400 .75rem var(--gtv-font);color:var(--gtv-gold-lt)}
+footer{background:var(--gtv-primary);color:#b8c4dc;padding:20px 16px;text-align:center;font-size:.9rem}
+footer p{margin:4px 0}
+/* Opening animation. CSS alone removes it, so it can never get stuck. */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:40px;color:#fff;text-align:center;cursor:pointer;
+  background:radial-gradient(ellipse at 50% 40%,#2a4272,#12203a 65%);animation:splash-out .5s ease 2.4s forwards}
+.splash-mark{position:relative;width:150px;height:150px;animation:splash-logo .9s cubic-bezier(.2,1.4,.4,1) both}
+.splash-mark img{width:100%;height:100%;border-radius:32px;background:#fff}
+.splash-mark::before,.splash-mark::after{content:"";position:absolute;inset:0;border:2px solid #f0c766;border-radius:40px;animation:splash-ring 1.4s ease-out .5s both}
+.splash-mark::after{animation-delay:.9s}
+#splash strong{font:700 2rem var(--gtv-head);letter-spacing:.12em;animation:splash-text .6s ease .6s both}
+#splash span{color:#f0c766;animation:splash-text .6s ease .9s both}
+@keyframes splash-logo{from{opacity:0;transform:scale(.3) rotate(-12deg)}}
+@keyframes splash-ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+@keyframes splash-text{from{opacity:0;transform:translateY(14px)}}
+@keyframes splash-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash,#splash *,.splash-mark::before,.splash-mark::after{animation:none}#splash{display:none}}
+.give-panel{margin-top:8px;padding:8px 12px;border:1px solid var(--gtv-accent);border-radius:10px}
+.give-panel p{margin:4px 0}
+.thumb{display:block;width:100%;max-width:320px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.player-status{margin:0;padding:8px 12px;background:#000;color:#fff;font-size:.9rem}
+.player-status a{color:var(--gtv-gold-lt)}
+.check{display:flex;align-items:center;gap:8px;margin:0}
+.check input{width:auto}
+details summary{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--gtv-gold-lt);outline-offset:2px}
+@media (min-width:1600px){html{font-size:120%}main{max-width:1200px}}

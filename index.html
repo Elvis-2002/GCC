@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glory TV | Glory of Christ Church Wakiso-Kayunga</title>
+<meta name="description" content="Watch live services and sermons from Glory of Christ Church Wakiso-Kayunga.">
+<meta name="theme-color" content="#12203a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="splash-mark"><img src="icons/logo.png" alt=""></div>
+  <strong>GLORY TV</strong><span>To know Christ and to make Him known</span>
+</div>
+<header id="top"><a class="brand" href="https://wakisogloryofchristchurch-cyber.github.io/GCCwakiso/"><img src="icons/logo.png" alt=""><span>Glory TV<small>Glory of Christ Church, Wakiso-Kayunga</small></span></a><a href="../">Website</a></header>
+<div class="notice" id="notice" hidden></div>
+<main>
+  <section id="stage" aria-live="polite"><p class="muted">Loading Glory TV…</p></section>
+  <nav class="tabs" role="tablist">
+    <button data-tab="upcoming" role="tab">Schedule</button>
+    <button data-tab="previous" role="tab">Previous</button>
+    <button data-tab="sermons" role="tab">Sermon archive</button>
+  </nav>
+  <div class="filters" id="filters" hidden>
+    <input id="q" type="search" placeholder="Search title or preacher" aria-label="Search sermons">
+    <select id="preacher" aria-label="Preacher"><option value="">All preachers</option></select>
+    <select id="category" aria-label="Category"><option value="">All categories</option></select>
+    <input id="month" type="month" aria-label="Month">
+    <label class="check"><input id="featured" type="checkbox"> ★ Featured only</label>
+  </div>
+  <section id="list"></section>
+  <p class="muted">On a Smart TV or Android TV box, open the YouTube app and search for our church channel. The captions and announcements on this website do not appear there.</p>
+</main>
+<footer>
+  <p>Sunday Worship 9:00 AM · Tuesday Prayer 3:00 PM · Wednesday Bible Study 5:00 PM · Friday Overnight 9:00 PM</p>
+  <p>Nayasa Road, Wakiso-Kayunga · +256 700 592 303</p>
+  <p>To know Christ and to make Him known.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

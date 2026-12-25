@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Glory TV Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header><h1>Glory TV Admin</h1><a href="./">View Glory TV</a></header>
+<div class="notice" id="notice" role="status" hidden></div>
+<main>
+  <form id="login" class="card">
+    <label>Email<input name="email" type="email" required autocomplete="username"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="primary">Sign in</button>
+  </form>
+  <div id="panel" hidden>
+    <details class="card">
+      <summary>Before you go live: checklist</summary>
+      <p><strong>Picture</strong></p>
+      <ul><li>Mount the phone on a tripod, sideways (landscape).</li><li>Light the preacher from the front; avoid a bright window behind.</li><li>Clean the lens, switch on Do Not Disturb and plug in power.</li></ul>
+      <p><strong>Sound</strong></p>
+      <ul><li>Use an external microphone, or a feed from the church mixer through a suitable USB audio interface or adapter.</li><li>Record one minute and listen on headphones: clear, no distortion, no echo.</li></ul>
+      <p><strong>Internet</strong></p>
+      <ul><li>Run a speed test where you will stream. For 720p at 30 FPS send about 4 Mbps and have at least 8 Mbps upload.</li><li>If upload is weaker, use 480p at about 1 Mbps.</li><li>Keep a second data bundle or network ready.</li></ul>
+      <p><strong>Test and record</strong></p>
+      <ul><li>Do an Unlisted test stream and watch it on a second phone.</li><li>Turn on local recording in the encoder app, check free storage, and copy the file to a second device afterwards.</li></ul>
+      <p><strong>Words and logo on every screen</strong></p>
+      <ul><li>Add them as overlays in the encoder app before streaming, so they are part of the video. Check them in the test stream.</li></ul>
+    </details>
+    <form id="screenForm" class="card">
+      <h2>Website words and logo</h2>
+      <p class="muted">These appear on this website and app only. They are not part of the YouTube video and do not show in the YouTube or Smart TV apps.</p>
+      <label>Subtitle (shows while live: verse, speaker name, song)<input name="caption" maxlength="140"></label>
+      <label>Scrolling ticker (announcements)<textarea name="ticker" rows="2" maxlength="600"></textarea></label>
+      <label>Logo link (https://… or icons/logo.png)<input name="logo"></label>
+      <label>WhatsApp number for prayer requests<input name="prayer" type="tel" placeholder="07XX XXXXXX"></label>
+      <label>MTN Mobile Money number for giving<input name="mtn" type="tel"></label>
+      <label>Airtel Money number for giving<input name="airtel" type="tel"></label>
+      <div class="actions">
+        <button class="primary">Update screen</button>
+        <button type="button" id="clearCaption">Clear subtitle</button>
+      </div>
+    </form>
+    <form id="form" class="card">
+      <h2 id="formTitle">New broadcast</h2>
+      <label>Title<input name="title" required maxlength="120"></label>
+      <label>Date and time (Uganda)<input name="start" type="datetime-local" required></label>
+      <label>Description<textarea name="description" rows="3" maxlength="500"></textarea></label>
+      <label>Preacher<input name="preacher" maxlength="80"></label>
+      <label>Category<select name="category"></select></label>
+      <label>Series or programme<input name="series" maxlength="80"></label>
+      <label>YouTube livestream link<input name="video" inputmode="url"></label>
+      <label>Recording link (only if different from the livestream)<input name="recording" inputmode="url"></label>
+      <label>Thumbnail link (optional; YouTube's picture is used if empty)<input name="thumbnail" type="url" placeholder="https://…"></label>
+      <label><input type="checkbox" name="featured" style="width:auto"> Feature this broadcast</label>
+      <label><input type="checkbox" name="sermon" style="width:auto"> Include in sermon archive</label>
+      <div class="actions">
+        <button class="primary">Save</button>
+        <button type="button" id="clearForm">Clear form</button>
+      </div>
+    </form>
+    <div class="filters"><input id="find" type="search" placeholder="Find a broadcast" aria-label="Find a broadcast">
+      <label class="check"><input id="showHidden" type="checkbox"> Show hidden</label></div>
+    <div id="list"></div>
+    <div class="actions"><button id="republish">Refresh public pages</button><button id="backup">Download backup</button><button id="logout">Sign out</button></div>
+  </div>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
