@@ -1,6 +1,6 @@
 // Network first, so updates appear at once; cache is only the offline fallback.
-const CACHE = "gtv-v6";
-const SHELL = ["./", "index.html", "theme.css", "app.js", "logic.js", "screen.js", "player.js", "data.js", "icons/logo.png", "firebase-config.js"];
+const CACHE = "gtv-v7";
+const SHELL = ["./", "index.html", "theme.css", "app.js", "logic.js", "screen.js", "player.js", "data.js", "install.js", "manifest.webmanifest", "icons/icon-192.png", "icons/logo.png", "firebase-config.js"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()
   .then(keys => Promise.all(keys.filter(k => k.startsWith("gtv-") && k !== CACHE).map(k => caches.delete(k))))

@@ -74,3 +74,5 @@ footer p{margin:4px 0}
 details summary{cursor:pointer;font-weight:600}
 :focus-visible{outline:3px solid var(--gtv-gold-lt);outline-offset:2px}
 @media (min-width:1600px){html{font-size:120%}main{max-width:1200px}}
+.head-actions{display:flex;align-items:center;gap:10px;flex:none}
+#install{background:var(--gtv-accent);border-color:var(--gtv-accent);color:#12203a;font-weight:600;padding:6px 10px;font-size:.85rem}

@@ -7,6 +7,9 @@
 <meta name="description" content="Watch live services and sermons from Glory of Christ Church Wakiso-Kayunga.">
 <meta name="theme-color" content="#12203a">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glory TV">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +20,8 @@
   <div class="splash-mark"><img src="icons/logo.png" alt=""></div>
   <strong>GLORY TV</strong><span>To know Christ and to make Him known</span>
 </div>
-<header id="top"><a class="brand" href="https://wakisogloryofchristchurch-cyber.github.io/GCCwakiso/"><img src="icons/logo.png" alt=""><span>Glory TV<small>Glory of Christ Church, Wakiso-Kayunga</small></span></a><a href="../">Website</a></header>
+<header id="top"><a class="brand" href="https://wakisogloryofchristchurch-cyber.github.io/GCCwakiso/"><img src="icons/logo.png" alt=""><span>Glory TV<small>Glory of Christ Church, Wakiso-Kayunga</small></span></a><span class="head-actions"><button id="install" hidden>⬇ Install app</button><a href="https://wakisogloryofchristchurch-cyber.github.io/GCCwakiso/">Website</a></span></header>
+<div class="notice" id="install-help" role="status" hidden></div>
 <div class="notice" id="notice" hidden></div>
 <main>
   <section id="stage" aria-live="polite"><p class="muted">Loading Glory TV…</p></section>
@@ -41,6 +45,7 @@
   <p>Nayasa Road, Wakiso-Kayunga · +256 700 592 303</p>
   <p>To know Christ and to make Him known.</p>
 </footer>
+<script src="install.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
